@@ -140,6 +140,7 @@ export default function RegisterPage() {
                 name="description"
                 label="Introduction"
                 placeholder="Write something about yourself, specialization, or awards..."
+                required={false}
               />
             </>
           )}
