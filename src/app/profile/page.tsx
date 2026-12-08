@@ -104,7 +104,12 @@ export default function Profile() {
 
 
       if (response.status !== 200) {
-        throw new Error("Unable to save your profile.");
+        const errorData = response.data;
+        throw new Error(
+          errorData && "detail" in errorData && errorData.detail
+            ? errorData.detail
+            : "Unable to save your profile."
+        );
       }
       setData(response.data);
       refreshUser();

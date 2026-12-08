@@ -50,7 +50,12 @@ export default function EditPlanDialog({ planId, open = false, onOpenChange, onS
         const response = await getApiWorkoutPlanPlanId(planId);
 
         if (response.status !== 200) {
-          throw new Error(`Server error: ${response.status}`);
+          const errorData = response.data;
+          throw new Error(
+            errorData && "detail" in errorData && errorData.detail
+              ? errorData.detail
+              : "Failed to save plan."
+          );
         }
 
         if (cancelled) return;
