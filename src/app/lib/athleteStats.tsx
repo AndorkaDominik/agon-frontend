@@ -5,7 +5,7 @@ export function getAthleteWorkoutStats(athlete: AthleteDto, now = new Date()) {
   const weekStart = currentTime - 7 * 24 * 60 * 60 * 1000;
   let workoutsThisWeek = 0;
   let lastWorkoutTime = -Infinity;
-  let lastWorkoutName = "No plan";
+  let lastWorkoutName = "No workout";
 
   for (const session of athlete.workoutSessions ?? []) {
     const workoutTime = session.date ? new Date(session.date).getTime() : NaN;
@@ -17,7 +17,7 @@ export function getAthleteWorkoutStats(athlete: AthleteDto, now = new Date()) {
 
     if (workoutTime > lastWorkoutTime) {
       lastWorkoutTime = workoutTime;
-      lastWorkoutName = session.workoutName ?? "No plan";
+      lastWorkoutName = session.workoutName ?? "No workout";
     }
   }
 

@@ -114,7 +114,7 @@ export default function DiscussionPanel({ useAthleteLogic = true, athleteId }: D
     if (!discussionId) return;
     let mounted = true;
     const connection = new signalR.HubConnectionBuilder()
-      .withUrl(`${process.env.NEXT_PUBLIC_API_URL}/hubs/discussion`, {
+      .withUrl(new URL("/hubs/discussion", process.env.NEXT_PUBLIC_API_URL).toString(), {
         withCredentials: true,
       })
       .withAutomaticReconnect()

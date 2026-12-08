@@ -19,6 +19,7 @@
   font-family: var(--font-geist-sans), "Segoe UI", sans-serif;
 
   .radix-themes {
+    --default-font-family: var(--font-geist-sans), "Segoe UI", sans-serif;
     --heading-font-family: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
   }
 }
