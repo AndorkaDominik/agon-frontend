@@ -32,8 +32,17 @@ export default function ConfirmationDialog({
   const canClose = !disableClose && !isConfirmLoading;
 
   return (
-    <Dialog.Root open={open} onOpenChange={(nextOpen) => canClose && onOpenChange(nextOpen)}>
-      <Dialog.Content style={{ width: "min(92vw, 520px)", maxWidth: "520px", padding: "1.15rem" }}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={(nextOpen) => canClose && onOpenChange(nextOpen)}
+    >
+      <Dialog.Content
+        style={{
+          width: "min(92vw, 520px)",
+          maxWidth: "520px",
+          padding: "1.15rem",
+        }}
+      >
         <Dialog.Title>
           <Text size="6" weight="bold" style={{ textTransform: "uppercase" }}>
             {title}
@@ -41,7 +50,9 @@ export default function ConfirmationDialog({
         </Dialog.Title>
 
         {description && (
-          <Dialog.Description style={{ marginTop: "0.55rem", color: "var(--text-soft)" }}>
+          <Dialog.Description
+            style={{ marginTop: "0.55rem", color: "var(--text-soft)" }}
+          >
             {description}
           </Dialog.Description>
         )}

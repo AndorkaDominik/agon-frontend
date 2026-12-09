@@ -13,11 +13,16 @@ type TrainerAthleteCardProps = {
   onManage?: (athleteId?: number) => void;
 };
 
-export default function TrainerAthleteCard({ athlete, onDisconnect, onManage }: TrainerAthleteCardProps) {
+export default function TrainerAthleteCard({
+  athlete,
+  onDisconnect,
+  onManage,
+}: TrainerAthleteCardProps) {
   const name = athlete.name ?? "Unknown";
   const email = athlete.email ?? "";
   const initial = name.charAt(0).toUpperCase() || "A";
-  const { assignedPlansCount, workoutsThisWeek, lastWorkoutName } = getAthleteWorkoutStats(athlete);
+  const { assignedPlansCount, workoutsThisWeek, lastWorkoutName } =
+    getAthleteWorkoutStats(athlete);
 
   return (
     <article
@@ -28,11 +33,22 @@ export default function TrainerAthleteCard({ athlete, onDisconnect, onManage }: 
       }}
     >
       <Flex align="center" gap="3" style={{ marginBottom: 12 }}>
-        <Avatar fallback={initial} radius="full" style={{ width: 56, height: 56 }} />
+        <Avatar
+          fallback={initial}
+          radius="full"
+          style={{ width: 56, height: 56 }}
+        />
         <div>
-          <Heading size="4" style={{ marginBottom: 6 }}>{name.toUpperCase()}</Heading>
-          <Text size="2" style={{ color: "var(--text-soft)" }}>{email}</Text> <br />
-          <Text size="2" style={{ marginTop: 6 }}>Last: {lastWorkoutName}</Text>
+          <Heading size="4" style={{ marginBottom: 6 }}>
+            {name.toUpperCase()}
+          </Heading>
+          <Text size="2" style={{ color: "var(--text-soft)" }}>
+            {email}
+          </Text>{" "}
+          <br />
+          <Text size="2" style={{ marginTop: 6 }}>
+            Last: {lastWorkoutName}
+          </Text>
         </div>
       </Flex>
 
@@ -45,11 +61,20 @@ export default function TrainerAthleteCard({ athlete, onDisconnect, onManage }: 
           wrap={false}
           gap="1rem"
           style={{ width: "100%" }}
-          itemStyle={{ flex: 1, minWidth: 0, padding: "0.9rem", background: "rgba(0,0,0,0.06)", textAlign: "center" }}
+          itemStyle={{
+            flex: 1,
+            minWidth: 0,
+            padding: "0.9rem",
+            background: "rgba(0,0,0,0.06)",
+            textAlign: "center",
+          }}
         />
       </div>
 
-      <Separator size="4" style={{ height: "2px", marginTop: 14, marginBottom: 12 }} />
+      <Separator
+        size="4"
+        style={{ height: "2px", marginTop: 14, marginBottom: 12 }}
+      />
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         <DefaultButton

@@ -47,7 +47,9 @@ export default function ExercisesFieldset({
                 label="Exercise"
                 placeholder="e.g.: Bench press"
                 value={row.exercise}
-                onChange={(event) => onChange(row.id, "exercise", event.target.value)}
+                onChange={(event) =>
+                  onChange(row.id, "exercise", event.target.value)
+                }
               />
 
               {row.type === "cardio" && (
@@ -60,7 +62,9 @@ export default function ExercisesFieldset({
                     required={false}
                     placeholder="0"
                     value={row.duration}
-                    onChange={(event) => onChange(row.id, "duration", event.target.value)}
+                    onChange={(event) =>
+                      onChange(row.id, "duration", event.target.value)
+                    }
                   />
                   <FormInput
                     name={`exerciseDistance-${row.id}`}
@@ -70,11 +74,13 @@ export default function ExercisesFieldset({
                     required={false}
                     placeholder="0"
                     value={row.distance}
-                    onChange={(event) => onChange(row.id, "distance", event.target.value)}
+                    onChange={(event) =>
+                      onChange(row.id, "distance", event.target.value)
+                    }
                   />
                 </>
-              ) }
-              
+              )}
+
               {row.type === "strength" && (
                 <>
                   <FormInput
@@ -85,7 +91,9 @@ export default function ExercisesFieldset({
                     required={false}
                     placeholder="0"
                     value={row.weight}
-                    onChange={(event) => onChange(row.id, "weight", event.target.value)}
+                    onChange={(event) =>
+                      onChange(row.id, "weight", event.target.value)
+                    }
                   />
                   <FormInput
                     name={`exerciseReps-${row.id}`}
@@ -95,11 +103,13 @@ export default function ExercisesFieldset({
                     required={false}
                     placeholder="0"
                     value={row.reps}
-                    onChange={(event) => onChange(row.id, "reps", event.target.value)}
+                    onChange={(event) =>
+                      onChange(row.id, "reps", event.target.value)
+                    }
                   />
                 </>
               )}
-              
+
               {row.type === "bodyweight" && (
                 <>
                   <FormInput
@@ -110,7 +120,9 @@ export default function ExercisesFieldset({
                     required={false}
                     placeholder="0"
                     value={row.reps}
-                    onChange={(event) => onChange(row.id, "reps", event.target.value)}
+                    onChange={(event) =>
+                      onChange(row.id, "reps", event.target.value)
+                    }
                   />
                 </>
               )}
@@ -125,7 +137,7 @@ export default function ExercisesFieldset({
               size="2"
               variant="surface"
               fullWidth={true}
-              style={{ padding: "1.4rem"}}
+              style={{ padding: "1.4rem" }}
             >
               <Trash2 size={16} />
             </DefaultButton>
@@ -139,7 +151,11 @@ export default function ExercisesFieldset({
           variant="surface"
           fullWidth={false}
           icon={<Plus size={16} />}
-          style={{ width: "fit-content", minHeight: "2.5rem", paddingInline: "0.8rem" }}
+          style={{
+            width: "fit-content",
+            minHeight: "2.5rem",
+            paddingInline: "0.8rem",
+          }}
         >
           Add exercise
         </DefaultButton>

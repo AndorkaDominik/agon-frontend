@@ -10,8 +10,13 @@ export default function LifterFeatures() {
       <DefaultHeading size="9" align="center" style={{ marginBottom: "1rem" }}>
         BUILT FOR LIFTERS
       </DefaultHeading>
-      <Text size="5" align="center" style={{ marginBottom: "2.5rem", display: "block" }}>
-        The ultimate toolkit for serious athletes to track, plan, and progress like never before.
+      <Text
+        size="5"
+        align="center"
+        style={{ marginBottom: "2.5rem", display: "block" }}
+      >
+        The ultimate toolkit for serious athletes to track, plan, and progress
+        like never before.
       </Text>
       <Grid columns={{ initial: "1", md: "4" }} gap="6" justify="center">
         {LIFTER_FEATURES.map(({ title, description, icon: Icon }) => (
@@ -33,7 +38,7 @@ export default function LifterFeatures() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "var(--accent-contrast)"
+                  color: "var(--accent-contrast)",
                 }}
               >
                 <Icon color="var(--accent-contrast)" size={28} />

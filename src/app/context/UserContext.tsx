@@ -1,6 +1,12 @@
 "use client";
 import { getCurrentUser, logout as logoutApi } from "@/app/lib/auth";
-import { createContext, useState, useEffect, useContext, type ReactNode } from "react";
+import {
+  createContext,
+  useState,
+  useEffect,
+  useContext,
+  type ReactNode,
+} from "react";
 import type { AuthUser } from "@/app/types/AuthUser";
 import type { UserContextType } from "@/app/types/UserContextType";
 import { Theme, type ThemeProps } from "@radix-ui/themes";
@@ -12,7 +18,9 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   const setThemeColor = (themeColor: string) => {
-    setUser((current) => current?.userType === "Athlete" ? { ...current, themeColor } : current);
+    setUser((current) =>
+      current?.userType === "Athlete" ? { ...current, themeColor } : current,
+    );
   };
 
   const refreshUser = async () => {
@@ -42,12 +50,22 @@ export function UserProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-      void refreshUser();
+    void refreshUser();
   }, []);
 
   return (
-    <UserContext.Provider value={{ user, isLoading, refreshUser, clearUser, logout, setThemeColor }}>
-      <Theme appearance="dark" accentColor={(user?.userType === "Athlete" ? user.themeColor ?? "grass" : "grass") as ThemeProps["accentColor"]} hasBackground={false}>
+    <UserContext.Provider
+      value={{ user, isLoading, refreshUser, clearUser, logout, setThemeColor }}
+    >
+      <Theme
+        appearance="dark"
+        accentColor={
+          (user?.userType === "Athlete"
+            ? (user.themeColor ?? "grass")
+            : "grass") as ThemeProps["accentColor"]
+        }
+        hasBackground={false}
+      >
         {children}
       </Theme>
     </UserContext.Provider>

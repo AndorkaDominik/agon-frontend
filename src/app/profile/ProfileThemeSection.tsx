@@ -7,7 +7,11 @@ import { useUser } from "@/app/context/UserContext";
 import DefaultHeading from "@/app/components/DefaultHeading/DefaultHeading";
 import styles from "./ProfileThemeSection.module.css";
 
-export default function ProfileThemeSection({ initialColor }: { initialColor: string }) {
+export default function ProfileThemeSection({
+  initialColor,
+}: {
+  initialColor: string;
+}) {
   const { setThemeColor } = useUser();
   const [selectedColor, setSelectedColor] = useState(initialColor);
   const [saving, setSaving] = useState(false);
@@ -26,7 +30,11 @@ export default function ProfileThemeSection({ initialColor }: { initialColor: st
       const payload: UpdateThemeColorDto = { themeColor };
       const response = await patchApiAthleteTheme(payload);
       if (response.status !== 200) {
-        throw new Error(response.data.detail || response.data.title || "Unable to save your theme. Please try again.");
+        throw new Error(
+          response.data.detail ||
+            response.data.title ||
+            "Unable to save your theme. Please try again.",
+        );
       }
 
       const color = response.data.themeColor ?? "grass";
@@ -35,14 +43,20 @@ export default function ProfileThemeSection({ initialColor }: { initialColor: st
       setSaved(true);
     } catch (err) {
       setSelectedColor(previousColor);
-      setError(err instanceof Error ? err.message : "Unable to save your theme.");
+      setError(
+        err instanceof Error ? err.message : "Unable to save your theme.",
+      );
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <section className="card" style={{ marginBottom: "1.25rem" }} aria-label="Appearance">
+    <section
+      className="card"
+      style={{ marginBottom: "1.25rem" }}
+      aria-label="Appearance"
+    >
       <DefaultHeading size="7" style={{ marginBottom: "0.9rem" }}>
         Appearance
       </DefaultHeading>
@@ -73,8 +87,14 @@ export default function ProfileThemeSection({ initialColor }: { initialColor: st
             />
           </div>
         </fieldset>
-        {error ? <p role="alert" style={{ color: "var(--danger)" }}>{error}</p> : null}
-        {saving || saved ? <p role="status">{saving ? "Saving theme..." : "Theme saved."}</p> : null}
+        {error ? (
+          <p role="alert" style={{ color: "var(--danger)" }}>
+            {error}
+          </p>
+        ) : null}
+        {saving || saved ? (
+          <p role="status">{saving ? "Saving theme..." : "Theme saved."}</p>
+        ) : null}
       </div>
     </section>
   );

@@ -65,7 +65,8 @@ export default function Navbar({
           {isLoggedIn && userType === "Athlete" ? (
             <Flex asChild align="center" gap="2">
               <nav className={styles.actions} aria-label="Main navigation">
-                {pathname === dashboardHref || !authRoutes.includes(pathname) ? (
+                {pathname === dashboardHref ||
+                !authRoutes.includes(pathname) ? (
                   <Flex gap="4">
                     <NavLink
                       href="/athlete/dashboard/"
@@ -97,7 +98,8 @@ export default function Navbar({
           {isLoggedIn && userType === "Trainer" ? (
             <Flex asChild align="center" gap="2">
               <nav className={styles.actions} aria-label="Main navigation">
-                {pathname === dashboardHref || !authRoutes.includes(pathname) ? (
+                {pathname === dashboardHref ||
+                !authRoutes.includes(pathname) ? (
                   <Flex gap="4">
                     <NavLink
                       href="/trainer/dashboard/"
@@ -125,9 +127,7 @@ export default function Navbar({
                 <>
                   <DropdownMenu.Root>
                     <DropdownMenu.Trigger asChild>
-                      <Box
-                        className={styles.dropdownTriggerBox}
-                      >
+                      <Box className={styles.dropdownTriggerBox}>
                         <Flex align="center" gap="2">
                           {name && (
                             <Text size="3" style={{ color: "var(--text)" }}>
@@ -151,7 +151,13 @@ export default function Navbar({
                         >
                           Profile
                         </DropdownMenu.Item>
-                        <DropdownMenu.Separator style={{ height: "1px", backgroundColor: "var(--border)", margin: "0.25rem 0" }} />
+                        <DropdownMenu.Separator
+                          style={{
+                            height: "1px",
+                            backgroundColor: "var(--border)",
+                            margin: "0.25rem 0",
+                          }}
+                        />
                         <DropdownMenu.Item
                           className={styles.dropdownItemDanger}
                           onSelect={handleLogout}
@@ -171,7 +177,12 @@ export default function Navbar({
                       variant="outline"
                       fullWidth={false}
                     >
-                      <Link href={button1Link} style={{ textDecoration: "none" }}>{button1Text}</Link>
+                      <Link
+                        href={button1Link}
+                        style={{ textDecoration: "none" }}
+                      >
+                        {button1Text}
+                      </Link>
                     </DefaultButton>
                   ) : null}
                   {pathname !== "/register" ? (
@@ -181,7 +192,12 @@ export default function Navbar({
                       variant="solid"
                       fullWidth={false}
                     >
-                      <Link href={button2Link} style={{ color: "#fff", textDecoration: "none" }}>{button2Text}</Link>
+                      <Link
+                        href={button2Link}
+                        style={{ color: "#fff", textDecoration: "none" }}
+                      >
+                        {button2Text}
+                      </Link>
                     </DefaultButton>
                   ) : null}
                 </>

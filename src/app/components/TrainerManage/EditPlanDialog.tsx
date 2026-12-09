@@ -10,7 +10,10 @@ import FormTextarea from "@/app/components/FormTextarea/FormTextarea";
 import ExercisesFieldset from "@/app/components/ExercisesFieldset/ExercisesFieldset";
 import { useExerciseRows } from "@/app/lib/useExerciseRows";
 import { createExerciseRowsFromPlan } from "@/app/lib/exerciseRows";
-import { getApiWorkoutPlanPlanId, putApiWorkoutPlanPlanId } from "@/api/generated";
+import {
+  getApiWorkoutPlanPlanId,
+  putApiWorkoutPlanPlanId,
+} from "@/api/generated";
 import type { WorkoutPlanDto } from "@/api/models";
 import { ExerciseType } from "@/api/models/exerciseType";
 
@@ -21,7 +24,12 @@ interface EditPlanDialogProps {
   onSaved?: () => void;
 }
 
-export default function EditPlanDialog({ planId, open = false, onOpenChange, onSaved }: EditPlanDialogProps) {
+export default function EditPlanDialog({
+  planId,
+  open = false,
+  onOpenChange,
+  onSaved,
+}: EditPlanDialogProps) {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -54,7 +62,7 @@ export default function EditPlanDialog({ planId, open = false, onOpenChange, onS
           throw new Error(
             errorData && "detail" in errorData && errorData.detail
               ? errorData.detail
-              : "Failed to save plan."
+              : "Failed to save plan.",
           );
         }
 
@@ -100,10 +108,15 @@ export default function EditPlanDialog({ planId, open = false, onOpenChange, onS
               : row.type === "bodyweight"
                 ? ExerciseType.NUMBER_2
                 : ExerciseType.NUMBER_0,
-          targetWeight: row.type === "cardio" || row.type === "bodyweight" ? null : Number(row.weight) || 0,
+          targetWeight:
+            row.type === "cardio" || row.type === "bodyweight"
+              ? null
+              : Number(row.weight) || 0,
           targetReps: row.type === "cardio" ? null : Number(row.reps) || 0,
-          targetDuration: row.type === "cardio" ? Number(row.duration) || 0 : null,
-          targetDistance: row.type === "cardio" ? Number(row.distance) || 0 : null,
+          targetDuration:
+            row.type === "cardio" ? Number(row.duration) || 0 : null,
+          targetDistance:
+            row.type === "cardio" ? Number(row.distance) || 0 : null,
           orderIndex: index + 1,
         })),
       };
@@ -140,15 +153,25 @@ export default function EditPlanDialog({ planId, open = false, onOpenChange, onS
         <Flex align="center" justify="between">
           <Box>
             <Dialog.Title>
-              <Text size="6" weight="bold" style={{ textTransform: "uppercase" }}>
+              <Text
+                size="6"
+                weight="bold"
+                style={{ textTransform: "uppercase" }}
+              >
                 Edit Plan
               </Text>
             </Dialog.Title>
-            <Dialog.Description style={{ marginTop: 6 }}>Modify plan details and save.</Dialog.Description>
+            <Dialog.Description style={{ marginTop: 6 }}>
+              Modify plan details and save.
+            </Dialog.Description>
           </Box>
 
           <Dialog.Close>
-            <IconButton variant="ghost" color="gray" aria-label="Close edit dialog">
+            <IconButton
+              variant="ghost"
+              color="gray"
+              aria-label="Close edit dialog"
+            >
               <X size={18} />
             </IconButton>
           </Dialog.Close>
@@ -157,14 +180,31 @@ export default function EditPlanDialog({ planId, open = false, onOpenChange, onS
         <Box style={{ overflowY: "auto", minHeight: 0 }}>
           {loading ? (
             <Box style={{ padding: "1rem" }}>
-              <Text size="3">Loading…</Text>
+              <Text size="3">Loading...</Text>
             </Box>
           ) : (
             <Form.Root onSubmit={handleSave}>
               <div className="form-grid">
-                <FormInput name="name" label="Name" value={name} onChange={(e) => setName(e.target.value)} />
-                <FormInput name="focusArea" label="Focus area" value={focusArea} onChange={(e) => setFocusArea(e.target.value)} required={false} />
-                <FormTextarea name="description" label="Description" value={description} onChange={(e) => setDescription(e.target.value)} required={false} />
+                <FormInput
+                  name="name"
+                  label="Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+                <FormInput
+                  name="focusArea"
+                  label="Focus area"
+                  value={focusArea}
+                  onChange={(e) => setFocusArea(e.target.value)}
+                  required={false}
+                />
+                <FormTextarea
+                  name="description"
+                  label="Description"
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  required={false}
+                />
                 <ExercisesFieldset
                   rows={exercises}
                   onChange={handleExerciseChange}
@@ -173,10 +213,21 @@ export default function EditPlanDialog({ planId, open = false, onOpenChange, onS
                 />
               </div>
 
-              {error ? <Text size="2" style={{ color: "var(--danger)", marginTop: 8 }}>{error}</Text> : null}
+              {error ? (
+                <Text size="2" style={{ color: "var(--danger)", marginTop: 8 }}>
+                  {error}
+                </Text>
+              ) : null}
 
               <Flex align="center" gap="2" style={{ marginTop: 12 }}>
-                <DefaultButton size="2" variant="solid" type="submit" disabled={saving}>{saving ? "Saving…" : "Save"}</DefaultButton>
+                <DefaultButton
+                  size="2"
+                  variant="solid"
+                  type="submit"
+                  disabled={saving}
+                >
+                  {saving ? "Saving..." : "Save"}
+                </DefaultButton>
               </Flex>
             </Form.Root>
           )}

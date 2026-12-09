@@ -18,27 +18,27 @@ export default function RegisterPage() {
   useRouteProtection();
   const router = useRouter();
   const { refreshUser } = useUser();
-  const [userType, setUserType] = useState<UserType>('Athlete');
-  const [error, setError] = useState('');
+  const [userType, setUserType] = useState<UserType>("Athlete");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setLoading(true);
 
     const formData = new FormData(e.currentTarget);
-    
+
     const requestBody = {
-      userName: formData.get('userName') as string,
-      email: formData.get('email') as string,
-      password: formData.get('password') as string,
-      passwordConfirm: formData.get('passwordConfirm') as string,
+      userName: formData.get("userName") as string,
+      email: formData.get("email") as string,
+      password: formData.get("password") as string,
+      passwordConfirm: formData.get("passwordConfirm") as string,
       userType: userType,
-      ...(userType === 'Trainer' && {
-        specialization: formData.get('specialization') as string,
-        introduction: formData.get('description') as string
-      })
+      ...(userType === "Trainer" && {
+        specialization: formData.get("specialization") as string,
+        introduction: formData.get("description") as string,
+      }),
     };
 
     try {
@@ -47,9 +47,9 @@ export default function RegisterPage() {
       if (response.status !== 201) {
         const errorData = response.data;
         throw new Error(
-          'detail' in errorData && errorData.detail
+          "detail" in errorData && errorData.detail
             ? errorData.detail
-            : 'Registration failed'
+            : "Registration failed",
         );
       }
 
@@ -57,13 +57,13 @@ export default function RegisterPage() {
 
       await refreshUser();
 
-      if (data.userType === 'Athlete') {
-        router.push('/athlete/dashboard');
-      } else if (data.userType === 'Trainer') {
-        router.push('/trainer/dashboard');
+      if (data.userType === "Athlete") {
+        router.push("/athlete/dashboard");
+      } else if (data.userType === "Trainer") {
+        router.push("/trainer/dashboard");
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong');
+      setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
       setLoading(false);
     }
@@ -80,7 +80,11 @@ export default function RegisterPage() {
           onValueChange={(value) => setUserType(value as UserType)}
         >
           <div className={styles.userTypeOption}>
-            <RadioGroup.Item value="Athlete" className={styles.radioItem} id="athlete">
+            <RadioGroup.Item
+              value="Athlete"
+              className={styles.radioItem}
+              id="athlete"
+            >
               <div className={styles.radioContent}>
                 <div className={styles.icon}>
                   <BicepsFlexed size={32} />
@@ -92,7 +96,11 @@ export default function RegisterPage() {
           </div>
 
           <div className={styles.userTypeOption}>
-            <RadioGroup.Item value="Trainer" className={styles.radioItem} id="trainer">
+            <RadioGroup.Item
+              value="Trainer"
+              className={styles.radioItem}
+              id="trainer"
+            >
               <div className={styles.radioContent}>
                 <div className={styles.icon}>
                   <Dumbbell size={32} />
@@ -106,9 +114,7 @@ export default function RegisterPage() {
 
         {/* Registration Form */}
         <Form.Root onSubmit={handleSubmit} className={styles.form}>
-          {error && (
-            <div className={styles.errorMessage}>{error}</div>
-          )}
+          {error && <div className={styles.errorMessage}>{error}</div>}
 
           <FormInput
             name="userName"
@@ -127,7 +133,7 @@ export default function RegisterPage() {
           />
 
           {/* Trainer Extra Fields */}
-          {userType === 'Trainer' && (
+          {userType === "Trainer" && (
             <>
               <FormInput
                 name="specialization"
@@ -170,8 +176,10 @@ export default function RegisterPage() {
         </Form.Root>
 
         <p className={styles.footer}>
-          Already have an account?{' '}
-          <a href="/login" className={styles.link}>Sign in</a>
+          Already have an account?{" "}
+          <a href="/login" className={styles.link}>
+            Sign in
+          </a>
         </p>
       </div>
     </div>

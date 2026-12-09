@@ -19,11 +19,12 @@ export function createExerciseRowsFromPlan(
     .sort((a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0))
     .map((exercise, index) => ({
       id: index + 1,
-      type: exercise.exerciseType === ExerciseType.NUMBER_1
-        ? "cardio"
-        : exercise.exerciseType === ExerciseType.NUMBER_2
-          ? "bodyweight"
-          : "strength",
+      type:
+        exercise.exerciseType === ExerciseType.NUMBER_1
+          ? "cardio"
+          : exercise.exerciseType === ExerciseType.NUMBER_2
+            ? "bodyweight"
+            : "strength",
       exercise: exercise.exerciseName ?? "",
       weight: exercise.targetWeight ?? 0,
       reps: exercise.targetReps ?? 0,

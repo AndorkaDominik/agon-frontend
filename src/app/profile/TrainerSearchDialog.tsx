@@ -4,7 +4,10 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Box, Dialog, Flex, IconButton } from "@radix-ui/themes";
 import { Search, X } from "lucide-react";
 import DefaultButton from "@/app/components/DefaultButton/DefaultButton";
-import { getApiTrainerPaginated, postApiAthleteRequestCoaching } from "@/api/generated";
+import {
+  getApiTrainerPaginated,
+  postApiAthleteRequestCoaching,
+} from "@/api/generated";
 import type { CoachingRequestDto, TrainerSearchDto } from "@/api/models";
 import TrainerSearchResults from "@/app/profile/TrainerSearchResults";
 import TrainerRequestForm from "@/app/profile/TrainerRequestForm";
@@ -14,7 +17,9 @@ type TrainerSearchDialogProps = {
   disabled?: boolean;
 };
 
-export default function TrainerSearchDialog({ disabled = false }: TrainerSearchDialogProps) {
+export default function TrainerSearchDialog({
+  disabled = false,
+}: TrainerSearchDialogProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [trainers, setTrainers] = useState<TrainerSearchDto[]>([]);
@@ -22,7 +27,8 @@ export default function TrainerSearchDialog({ disabled = false }: TrainerSearchD
   const [isSendingRequest, setIsSendingRequest] = useState(false);
   const [listError, setListError] = useState("");
   const [requestError, setRequestError] = useState("");
-  const [selectedTrainer, setSelectedTrainer] = useState<TrainerSearchDto | null>(null);
+  const [selectedTrainer, setSelectedTrainer] =
+    useState<TrainerSearchDto | null>(null);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
@@ -45,7 +51,11 @@ export default function TrainerSearchDialog({ disabled = false }: TrainerSearchD
         });
 
         if (response.status !== 200) {
-          throw new Error(response.data.detail ?? response.data.title ?? "Failed to load trainers.");
+          throw new Error(
+            response.data.detail ??
+              response.data.title ??
+              "Failed to load trainers.",
+          );
         }
 
         if (cancelled) return;
@@ -55,7 +65,9 @@ export default function TrainerSearchDialog({ disabled = false }: TrainerSearchD
         if (cancelled) return;
 
         setTrainers([]);
-        setListError(err instanceof Error ? err.message : "Failed to load trainers.");
+        setListError(
+          err instanceof Error ? err.message : "Failed to load trainers.",
+        );
       } finally {
         if (!cancelled) {
           setIsLoadingTrainers(false);
@@ -119,9 +131,15 @@ export default function TrainerSearchDialog({ disabled = false }: TrainerSearchD
         return;
       }
 
-      setRequestError(response.data.detail ?? response.data.title ?? "Failed to send request.");
+      setRequestError(
+        response.data.detail ??
+          response.data.title ??
+          "Failed to send request.",
+      );
     } catch (err) {
-      setRequestError(err instanceof Error ? err.message : "Failed to send request.");
+      setRequestError(
+        err instanceof Error ? err.message : "Failed to send request.",
+      );
     } finally {
       setIsSendingRequest(false);
     }
@@ -158,7 +176,12 @@ export default function TrainerSearchDialog({ disabled = false }: TrainerSearchD
           </Box>
 
           <Dialog.Close>
-            <IconButton variant="ghost" color="gray" aria-label="Close trainer search" disabled={isSendingRequest}>
+            <IconButton
+              variant="ghost"
+              color="gray"
+              aria-label="Close trainer search"
+              disabled={isSendingRequest}
+            >
               <X size={20} />
             </IconButton>
           </Dialog.Close>

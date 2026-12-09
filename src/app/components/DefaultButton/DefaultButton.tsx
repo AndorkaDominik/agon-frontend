@@ -58,11 +58,27 @@ export default function DefaultButton({
       ) : (
         <Flex align="center" gap="2">
           {icon && iconPosition === "left" && (
-            <span style={{ marginRight: "8px", display: "inline-flex", alignItems: "center" }}>{icon}</span>
+            <span
+              style={{
+                marginRight: "8px",
+                display: "inline-flex",
+                alignItems: "center",
+              }}
+            >
+              {icon}
+            </span>
           )}
           {children}
           {icon && iconPosition === "right" && (
-            <span style={{ marginLeft: "8px", display: "inline-flex", alignItems: "center" }}>{icon}</span>
+            <span
+              style={{
+                marginLeft: "8px",
+                display: "inline-flex",
+                alignItems: "center",
+              }}
+            >
+              {icon}
+            </span>
           )}
         </Flex>
       )}

@@ -55,7 +55,13 @@ export default function IconButton({
           <BookmarkIcon />
         </Spinner>
       ) : (
-        <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+        <span
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
           {icon}
         </span>
       )}

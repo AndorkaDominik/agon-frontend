@@ -53,7 +53,9 @@ export default function TrainerSearchResults({
         <Flex direction="column" gap="3">
           {statusMessage ? (
             <div className={styles.statusMessage}>
-              <Text size="2" {...statusTextProps}>{statusMessage}</Text>
+              <Text size="2" {...statusTextProps}>
+                {statusMessage}
+              </Text>
             </div>
           ) : (
             trainers.map((trainer, index) => {
@@ -74,11 +76,17 @@ export default function TrainerSearchResults({
                         className={styles.trainerAvatar}
                       />
                       <Box>
-                        <DefaultHeading size="5" className={styles.trainerName}>{name}</DefaultHeading>
+                        <DefaultHeading size="5" className={styles.trainerName}>
+                          {name}
+                        </DefaultHeading>
                         <Text as="p" size="3" className={styles.softText}>
                           {trainer.specialization?.trim() || "General Coach"}
                         </Text>
-                        <Text as="p" size="3" className={`${styles.softText} ${styles.athleteCount}`}>
+                        <Text
+                          as="p"
+                          size="3"
+                          className={`${styles.softText} ${styles.athleteCount}`}
+                        >
                           {trainer.athleteCount ?? 0} athletes
                         </Text>
                       </Box>

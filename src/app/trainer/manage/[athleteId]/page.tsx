@@ -5,7 +5,10 @@ import Navbar from "@/app/components/Navbar/Navbar";
 import { useRouteProtection } from "@/app/lib/useRouteProtection";
 import { Button, Flex, Spinner, Text } from "@radix-ui/themes";
 import { useParams } from "next/navigation";
-import { getApiTrainerDashboard, getApiTrainerManageAthleteId } from "@/api/generated";
+import {
+  getApiTrainerDashboard,
+  getApiTrainerManageAthleteId,
+} from "@/api/generated";
 import type { AthleteDto, ManageAthleteDataResponseDto } from "@/api/models";
 import TrainerManageHeader from "@/app/components/TrainerManage/TrainerManageHeader";
 import AssignedPlansPanel from "@/app/components/TrainerManage/AssignedPlansPanel";
@@ -13,7 +16,7 @@ import ActivityCalendar from "@/app/components/ActivityCalendar/ActivityCalendar
 import DiscussionPanel from "@/app/components/DiscussionPanel/DiscussionPanel";
 
 export default function ManageAthletePage() {
-  useRouteProtection(['Trainer']);
+  useRouteProtection(["Trainer"]);
   const params = useParams<{ athleteId: string }>();
   const athleteId = Number(params.athleteId);
   const [loading, setLoading] = useState(true);
@@ -45,10 +48,16 @@ export default function ManageAthletePage() {
         }
 
         if (athleteResponse.status !== 200) {
-          throw new Error(athleteResponse.data.detail ?? athleteResponse.data.title ?? "Unable to load athlete data.");
+          throw new Error(
+            athleteResponse.data.detail ??
+              athleteResponse.data.title ??
+              "Unable to load athlete data.",
+          );
         }
 
-        const selectedAthlete = dashboardResponse.data.myAthletes?.find((item) => item.id === athleteId);
+        const selectedAthlete = dashboardResponse.data.myAthletes?.find(
+          (item) => item.id === athleteId,
+        );
         if (!selectedAthlete) {
           throw new Error("Athlete not found.");
         }
@@ -57,7 +66,12 @@ export default function ManageAthletePage() {
         setAthlete(selectedAthlete);
         setData(athleteResponse.data);
       } catch (error) {
-        if (mounted) setError(error instanceof Error ? error.message : "Unable to load athlete data.");
+        if (mounted)
+          setError(
+            error instanceof Error
+              ? error.message
+              : "Unable to load athlete data.",
+          );
       } finally {
         if (mounted) setLoading(false);
       }
@@ -74,7 +88,6 @@ export default function ManageAthletePage() {
     <main className="layout-page">
       <Navbar />
       <div className="container">
-
         <TrainerManageHeader loading={loading} athlete={athlete} />
 
         {loading ? (
@@ -83,24 +96,45 @@ export default function ManageAthletePage() {
             <Text>Loading athlete data...</Text>
           </Flex>
         ) : error ? (
-          <Flex className="card" align="center" justify="between" gap="3" mt="4" role="alert">
+          <Flex
+            className="card"
+            align="center"
+            justify="between"
+            gap="3"
+            mt="4"
+            role="alert"
+          >
             <Text>{error}</Text>
-            <Button variant="soft" onClick={() => setReload((current) => current + 1)}>Try again</Button>
+            <Button
+              variant="soft"
+              onClick={() => setReload((current) => current + 1)}
+            >
+              Try again
+            </Button>
           </Flex>
-        ) : data && (
-          <Flex style={{ marginTop: '1rem' }} gap="2" align="stretch">
-            <div style={{ width: 320 }}>
-              <AssignedPlansPanel key={athleteId} athleteId={athleteId} initialPlans={data.assignedPlans ?? []} />
-            </div>
+        ) : (
+          data && (
+            <Flex style={{ marginTop: "1rem" }} gap="2" align="stretch">
+              <div style={{ width: 320 }}>
+                <AssignedPlansPanel
+                  key={athleteId}
+                  athleteId={athleteId}
+                  initialPlans={data.assignedPlans ?? []}
+                />
+              </div>
 
-            <div style={{ flex: 1 }}>
-              <ActivityCalendar weekData={data.activityWeek?.days ?? []} />
-            </div>
+              <div style={{ flex: 1 }}>
+                <ActivityCalendar weekData={data.activityWeek?.days ?? []} />
+              </div>
 
-            <div style={{ width: 380 }}>
-              <DiscussionPanel useAthleteLogic={false} athleteId={athleteId} />
-            </div>
-          </Flex>
+              <div style={{ width: 380 }}>
+                <DiscussionPanel
+                  useAthleteLogic={false}
+                  athleteId={athleteId}
+                />
+              </div>
+            </Flex>
+          )
         )}
       </div>
     </main>

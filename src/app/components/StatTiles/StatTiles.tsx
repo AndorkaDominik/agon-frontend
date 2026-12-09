@@ -13,21 +13,33 @@ type StatTilesProps = {
   itemStyle?: CSSProperties;
 };
 
-export default function StatTiles({ items, gap = '0.85rem', wrap = true, style, itemStyle }: StatTilesProps) {
+export default function StatTiles({
+  items,
+  gap = "0.85rem",
+  wrap = true,
+  style,
+  itemStyle,
+}: StatTilesProps) {
   return (
     <Flex
-      style={{ display: 'flex', gap, flexWrap: wrap ? 'wrap' : 'nowrap', alignItems: 'stretch', ...style }}
+      style={{
+        display: "flex",
+        gap,
+        flexWrap: wrap ? "wrap" : "nowrap",
+        alignItems: "stretch",
+        ...style,
+      }}
     >
       {items.map((item) => (
         <Box
           key={item.label}
           style={{
-            width: 'fit-content',
+            width: "fit-content",
             minWidth: 180,
-            flex: '0 0 auto',
-            border: '1px solid var(--accent-6)',
-            background: 'var(--accent-surface)',
-            padding: '0.72rem 0.85rem',
+            flex: "0 0 auto",
+            border: "1px solid var(--accent-6)",
+            background: "var(--accent-surface)",
+            padding: "0.72rem 0.85rem",
             ...itemStyle,
           }}
         >

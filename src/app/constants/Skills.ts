@@ -1,5 +1,13 @@
-import type { AthleteDashboardProgressDto, WorkoutXpRewardDto } from "@/api/models";
-import { Dumbbell, HeartPulse, PersonStanding, type LucideIcon } from "lucide-react";
+import type {
+  AthleteDashboardProgressDto,
+  WorkoutXpRewardDto,
+} from "@/api/models";
+import {
+  Dumbbell,
+  HeartPulse,
+  PersonStanding,
+  type LucideIcon,
+} from "lucide-react";
 
 export const SKILLS = [
   {

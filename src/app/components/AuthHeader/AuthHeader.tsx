@@ -29,7 +29,9 @@ export default function AuthHeader({
             alignItems: "center",
           }}
         >
-          <DefaultHeading size="9" style={{ letterSpacing: "0.1em" }}>Agon</DefaultHeading>
+          <DefaultHeading size="9" style={{ letterSpacing: "0.1em" }}>
+            Agon
+          </DefaultHeading>
         </Box>
       </Flex>
       <Text size="3" style={{ color: "var(--text-soft)" }}>

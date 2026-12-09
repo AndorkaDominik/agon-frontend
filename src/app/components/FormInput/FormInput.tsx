@@ -4,9 +4,16 @@ import * as Form from "@radix-ui/react-form";
 import type { InputHTMLAttributes } from "react";
 import styles from "./FormInput.module.css";
 
-type ValidationMatch = "valueMissing" | "typeMismatch" | "tooShort" | "patternMismatch";
+type ValidationMatch =
+  | "valueMissing"
+  | "typeMismatch"
+  | "tooShort"
+  | "patternMismatch";
 
-interface FormInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "name"> {
+interface FormInputProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "name"
+> {
   name: string;
   label: string;
   type?: "text" | "email" | "password" | "tel" | "url" | "date" | "number";
@@ -27,7 +34,12 @@ export default function FormInput({
   return (
     <Form.Field className={styles.field} name={name}>
       <div className={styles.fieldHeaderRow}>
-        <Form.Label className={styles.blockLabel}>{label}{required ? <span className={styles.requiredIndicator}>*</span>: null}</Form.Label>
+        <Form.Label className={styles.blockLabel}>
+          {label}
+          {required ? (
+            <span className={styles.requiredIndicator}>*</span>
+          ) : null}
+        </Form.Label>
         <Form.Message className={styles.message} match={validationMatch}>
           {errorMessage}
         </Form.Message>

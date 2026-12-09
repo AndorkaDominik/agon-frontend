@@ -8,7 +8,8 @@ export const LIFTER_FEATURES = [
   },
   {
     title: "Direct Coaching",
-    description: "Stay connected with a built-in discussion board to receive feedback from your coach.",
+    description:
+      "Stay connected with a built-in discussion board to receive feedback from your coach.",
     icon: MessageCircle,
   },
   {

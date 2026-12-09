@@ -31,7 +31,11 @@ export default function NavLink({
     .join(" ");
 
   return (
-    <Link href={href} className={resolvedClassName} aria-current={isActive ? "page" : undefined}>
+    <Link
+      href={href}
+      className={resolvedClassName}
+      aria-current={isActive ? "page" : undefined}
+    >
       <span className={styles.content}>
         {iconPosition === "left" ? icon : null}
         {children}

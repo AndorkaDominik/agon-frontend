@@ -8,7 +8,10 @@ import NoPlans from "@/app/components/NoPlans/NoPlans";
 import CreatePlanDialog from "@/app/athlete/plans/CreatePlanDialog";
 import type { WorkoutPlanDto } from "@/api/models";
 import { useCallback, useEffect, useState } from "react";
-import { getApiWorkoutPlanTemplates, deleteApiWorkoutPlanPlanId } from "@/api/generated";
+import {
+  getApiWorkoutPlanTemplates,
+  deleteApiWorkoutPlanPlanId,
+} from "@/api/generated";
 import ConfirmationDialog from "@/app/components/ConfirmationDialog/ConfirmationDialog";
 import { PlanCard } from "@/app/athlete/plans/PlanCard";
 import AssignPlanDialog from "@/app/trainer/plans/AssignPlanDialog";
@@ -17,9 +20,11 @@ import DefaultButton from "@/app/components/DefaultButton/DefaultButton";
 export default function Plans() {
   useRouteProtection(["Trainer"]);
   const [plans, setPlans] = useState<WorkoutPlanDto[]>([]);
-  const [planPendingAssign, setPlanPendingAssign] = useState<WorkoutPlanDto | null>(null);
+  const [planPendingAssign, setPlanPendingAssign] =
+    useState<WorkoutPlanDto | null>(null);
   const [deletingPlanId, setDeletingPlanId] = useState<number | null>(null);
-  const [planPendingDelete, setPlanPendingDelete] = useState<WorkoutPlanDto | null>(null);
+  const [planPendingDelete, setPlanPendingDelete] =
+    useState<WorkoutPlanDto | null>(null);
   const [loading, setLoading] = useState(true);
   const [listError, setListError] = useState("");
   const [deleteError, setDeleteError] = useState("");
@@ -30,12 +35,18 @@ export default function Plans() {
     try {
       const response = await getApiWorkoutPlanTemplates();
       if (response.status !== 200) {
-        throw new Error(response.data.detail ?? response.data.title ?? "Failed to load plans.");
+        throw new Error(
+          response.data.detail ??
+            response.data.title ??
+            "Failed to load plans.",
+        );
       }
 
       setPlans(response.data);
     } catch (err) {
-      setListError(err instanceof Error ? err.message : "Failed to load plans.");
+      setListError(
+        err instanceof Error ? err.message : "Failed to load plans.",
+      );
       setPlans([]);
     } finally {
       setLoading(false);
@@ -79,9 +90,13 @@ export default function Plans() {
         return;
       }
 
-      throw new Error(response.data.detail ?? response.data.title ?? "Failed to delete plan.");
+      throw new Error(
+        response.data.detail ?? response.data.title ?? "Failed to delete plan.",
+      );
     } catch (error) {
-      setDeleteError(error instanceof Error ? error.message : "Failed to delete plan.");
+      setDeleteError(
+        error instanceof Error ? error.message : "Failed to delete plan.",
+      );
     } finally {
       setDeletingPlanId(null);
     }
@@ -91,8 +106,17 @@ export default function Plans() {
     <main className="layout-page">
       <Navbar />
 
-      <Section className="container" style={{ paddingTop: "2rem", paddingBottom: "3rem" }}>
-        <Flex align="center" justify="between" gap="4" wrap="wrap" style={{ marginBottom: "1.5rem" }}>
+      <Section
+        className="container"
+        style={{ paddingTop: "2rem", paddingBottom: "3rem" }}
+      >
+        <Flex
+          align="center"
+          justify="between"
+          gap="4"
+          wrap="wrap"
+          style={{ marginBottom: "1.5rem" }}
+        >
           <DefaultHeading size="9" style={{ marginBottom: 0 }}>
             Workout Plan Templates
           </DefaultHeading>
@@ -103,9 +127,19 @@ export default function Plans() {
         {loading ? (
           <Text role="status">Loading plans...</Text>
         ) : listError ? (
-          <Flex className="card" align="center" justify="between" gap="3" role="alert">
+          <Flex
+            className="card"
+            align="center"
+            justify="between"
+            gap="3"
+            role="alert"
+          >
             <Text style={{ color: "var(--danger)" }}>{listError}</Text>
-            <DefaultButton variant="soft" fullWidth={false} onClick={() => void fetchPlans()}>
+            <DefaultButton
+              variant="soft"
+              fullWidth={false}
+              onClick={() => void fetchPlans()}
+            >
               Try again
             </DefaultButton>
           </Flex>
@@ -114,10 +148,19 @@ export default function Plans() {
         ) : (
           <Grid columns={{ initial: "1" }} gap="4">
             <section>
-              <Heading size="8" style={{ marginBottom: "0.85rem", lineHeight: 1.05 }}>
+              <Heading
+                size="8"
+                style={{ marginBottom: "0.85rem", lineHeight: 1.05 }}
+              >
                 My plans
               </Heading>
-              <Box style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
+              <Box
+                style={{
+                  display: "grid",
+                  gap: "1rem",
+                  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                }}
+              >
                 {plans.map((plan) => (
                   <PlanCard
                     key={plan.id}
@@ -145,10 +188,19 @@ export default function Plans() {
           description={
             <>
               Are you sure you want to delete
-              <strong> {planPendingDelete?.name ?? "this plan"}</strong>?
-              This action cannot be undone.
+              <strong> {planPendingDelete?.name ?? "this plan"}</strong>? This
+              action cannot be undone.
               {deleteError && (
-                <Text as="span" size="2" role="alert" style={{ display: "block", color: "var(--danger)", marginTop: "0.5rem" }}>
+                <Text
+                  as="span"
+                  size="2"
+                  role="alert"
+                  style={{
+                    display: "block",
+                    color: "var(--danger)",
+                    marginTop: "0.5rem",
+                  }}
+                >
                   {deleteError}
                 </Text>
               )}

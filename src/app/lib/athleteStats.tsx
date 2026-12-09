@@ -11,7 +11,11 @@ export function getAthleteWorkoutStats(athlete: AthleteDto, now = new Date()) {
     const workoutTime = session.date ? new Date(session.date).getTime() : NaN;
     if (Number.isNaN(workoutTime)) continue;
 
-    if (session.workoutName != null && workoutTime >= weekStart && workoutTime <= currentTime) {
+    if (
+      session.workoutName != null &&
+      workoutTime >= weekStart &&
+      workoutTime <= currentTime
+    ) {
       workoutsThisWeek += 1;
     }
 
@@ -22,7 +26,9 @@ export function getAthleteWorkoutStats(athlete: AthleteDto, now = new Date()) {
   }
 
   return {
-    assignedPlansCount: (athlete.assignedPlans?.length ?? 0) + (athlete.workoutPlans?.length ?? 0),
+    assignedPlansCount:
+      (athlete.assignedPlans?.length ?? 0) +
+      (athlete.workoutPlans?.length ?? 0),
     workoutsThisWeek,
     lastWorkoutName,
   };

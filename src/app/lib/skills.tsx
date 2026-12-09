@@ -5,5 +5,7 @@ export type AthleteProgressProps = {
 };
 
 export function formatProgressValue(value: number | undefined): string {
-  return value !== undefined && Number.isFinite(value) ? value.toLocaleString('en-US') : '?';
+  return value !== undefined && Number.isFinite(value)
+    ? value.toLocaleString("en-US")
+    : "?";
 }

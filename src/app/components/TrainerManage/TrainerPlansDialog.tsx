@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 import { Dialog, Box, Flex, Text, IconButton } from "@radix-ui/themes";
 import { X } from "lucide-react";
 import DefaultButton from "@/app/components/DefaultButton/DefaultButton";
-import { getApiWorkoutPlanTemplates, postApiWorkoutPlanAssignPlan } from "@/api/generated";
+import {
+  getApiWorkoutPlanTemplates,
+  postApiWorkoutPlanAssignPlan,
+} from "@/api/generated";
 import type { AssignPlanRequestDto, WorkoutPlanDto } from "@/api/models";
 import DefaultHeading from "@/app/components/DefaultHeading/DefaultHeading";
 
@@ -14,7 +17,11 @@ type TrainerPlansDialogProps = {
   onAssigned?: () => void;
 };
 
-export default function TrainerPlansDialog({ athleteId, disabled = false, onAssigned }: TrainerPlansDialogProps) {
+export default function TrainerPlansDialog({
+  athleteId,
+  disabled = false,
+  onAssigned,
+}: TrainerPlansDialogProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [plans, setPlans] = useState<WorkoutPlanDto[]>([]);
   const [loading, setLoading] = useState(false);
@@ -42,7 +49,9 @@ export default function TrainerPlansDialog({ athleteId, disabled = false, onAssi
       } catch (err) {
         if (cancelled) return;
         setPlans([]);
-        setListError(err instanceof Error ? err.message : "Failed to load plans.");
+        setListError(
+          err instanceof Error ? err.message : "Failed to load plans.",
+        );
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -77,7 +86,9 @@ export default function TrainerPlansDialog({ athleteId, disabled = false, onAssi
 
       setAssignError(`Server error: ${response.status}`);
     } catch (err) {
-      setAssignError(err instanceof Error ? err.message : "Failed to assign plan.");
+      setAssignError(
+        err instanceof Error ? err.message : "Failed to assign plan.",
+      );
     } finally {
       setAssigningId(null);
     }
@@ -86,7 +97,14 @@ export default function TrainerPlansDialog({ athleteId, disabled = false, onAssi
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => setIsOpen(open)}>
       <Dialog.Trigger>
-        <DefaultButton size="2" variant="solid" fullWidth={false} disabled={disabled}>Assign Plan</DefaultButton>
+        <DefaultButton
+          size="2"
+          variant="solid"
+          fullWidth={false}
+          disabled={disabled}
+        >
+          Assign Plan
+        </DefaultButton>
       </Dialog.Trigger>
 
       <Dialog.Content
@@ -103,7 +121,11 @@ export default function TrainerPlansDialog({ athleteId, disabled = false, onAssi
         <Flex align="center" justify="between">
           <Box>
             <Dialog.Title>
-              <Text size="6" weight="bold" style={{ textTransform: "uppercase" }}>
+              <Text
+                size="6"
+                weight="bold"
+                style={{ textTransform: "uppercase" }}
+              >
                 Assign Plan
               </Text>
             </Dialog.Title>
@@ -113,7 +135,11 @@ export default function TrainerPlansDialog({ athleteId, disabled = false, onAssi
           </Box>
 
           <Dialog.Close>
-            <IconButton variant="ghost" color="gray" aria-label="Close assign dialog">
+            <IconButton
+              variant="ghost"
+              color="gray"
+              aria-label="Close assign dialog"
+            >
               <X size={18} />
             </IconButton>
           </Dialog.Close>
@@ -122,15 +148,19 @@ export default function TrainerPlansDialog({ athleteId, disabled = false, onAssi
         <Box style={{ overflowY: "auto", minHeight: 0 }}>
           {loading ? (
             <Box style={{ padding: "1rem" }}>
-              <Text size="3">Loading plans…</Text>
+              <Text size="3">Loading plans...</Text>
             </Box>
           ) : listError ? (
             <Box style={{ padding: "1rem" }}>
-              <Text size="3" style={{ color: "var(--danger)" }}>{listError}</Text>
+              <Text size="3" style={{ color: "var(--danger)" }}>
+                {listError}
+              </Text>
             </Box>
           ) : plans.length === 0 ? (
             <Box style={{ padding: "1rem" }}>
-              <Text size="3" style={{ color: "var(--text-soft)" }}>No plans found.</Text>
+              <Text size="3" style={{ color: "var(--text-soft)" }}>
+                No plans found.
+              </Text>
             </Box>
           ) : (
             <div style={{ display: "grid", gap: "0.6rem" }}>
@@ -138,29 +168,51 @@ export default function TrainerPlansDialog({ athleteId, disabled = false, onAssi
                 <div
                   key={p.id}
                   className="card"
-                  style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.8rem", border: "1px solid var(--border)", background: "var(--surface)" }}
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    padding: "0.8rem",
+                    border: "1px solid var(--border)",
+                    background: "var(--surface)",
+                  }}
                 >
                   <Flex style={{ minWidth: 0 }} gap="2">
-                    <DefaultHeading size="5" weight="bold">{p.name ?? 'Plan'}</DefaultHeading>
-                    <Text size="2" style={{ color: "var(--text-soft)", marginTop: 6 }}>{p.exercises ? `${p.exercises.length} exercises` : (p.focusArea ?? '')}</Text>
+                    <DefaultHeading size="5" weight="bold">
+                      {p.name ?? "Plan"}
+                    </DefaultHeading>
+                    <Text
+                      size="2"
+                      style={{ color: "var(--text-soft)", marginTop: 6 }}
+                    >
+                      {p.exercises
+                        ? `${p.exercises.length} exercises`
+                        : (p.focusArea ?? "")}
+                    </Text>
                   </Flex>
 
-                    <DefaultButton
-                      size="2"
-                      variant="solid"
-                      fullWidth={false}
-                      disabled={assigningId !== null}
-                      onClick={() => assignPlan(p.id)}
-                    >
-                      {assigningId === p.id ? "Assigning…" : "Assign"}
-                    </DefaultButton>
+                  <DefaultButton
+                    size="2"
+                    variant="solid"
+                    fullWidth={false}
+                    disabled={assigningId !== null}
+                    onClick={() => assignPlan(p.id)}
+                  >
+                    {assigningId === p.id ? "Assigning..." : "Assign"}
+                  </DefaultButton>
                 </div>
               ))}
             </div>
           )}
 
           {assignError ? (
-            <Text as="p" size="2" style={{ color: "var(--danger)", marginTop: "0.6rem" }}>{assignError}</Text>
+            <Text
+              as="p"
+              size="2"
+              style={{ color: "var(--danger)", marginTop: "0.6rem" }}
+            >
+              {assignError}
+            </Text>
           ) : null}
         </Box>
       </Dialog.Content>

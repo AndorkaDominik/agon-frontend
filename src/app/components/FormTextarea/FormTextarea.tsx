@@ -6,7 +6,10 @@ import styles from "../FormInput/FormInput.module.css";
 
 type ValidationMatch = "valueMissing" | "tooShort" | "patternMismatch";
 
-interface FormTextareaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "name"> {
+interface FormTextareaProps extends Omit<
+  TextareaHTMLAttributes<HTMLTextAreaElement>,
+  "name"
+> {
   name: string;
   label: string;
   errorMessage?: string;
@@ -37,7 +40,12 @@ export default function FormTextarea({
           name={name}
           required={required}
           rows={rows}
-          style={{ resize: "vertical", maxHeight: "250px", minHeight: "6rem", fontFamily: "inherit" }}
+          style={{
+            resize: "vertical",
+            maxHeight: "250px",
+            minHeight: "6rem",
+            fontFamily: "inherit",
+          }}
           {...textareaProps}
         />
       </Form.Control>

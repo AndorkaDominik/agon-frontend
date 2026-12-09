@@ -14,11 +14,35 @@ export default function Home() {
     <div>
       <Navbar />
       <Hero />
-      <Separator size="4" style={{ maxWidth: "var(--container-4)", display: "flex", margin: "0 auto", padding: "0 1rem" }}/>
+      <Separator
+        size="4"
+        style={{
+          maxWidth: "var(--container-4)",
+          display: "flex",
+          margin: "0 auto",
+          padding: "0 1rem",
+        }}
+      />
       <LifterFeatures />
-      <Separator size="4" style={{ maxWidth: "var(--container-4)", display: "flex", margin: "0 auto", padding: "0 1rem" }}/>
+      <Separator
+        size="4"
+        style={{
+          maxWidth: "var(--container-4)",
+          display: "flex",
+          margin: "0 auto",
+          padding: "0 1rem",
+        }}
+      />
       <ReadyToLift />
-      <Separator size="4" style={{ maxWidth: "var(--container-4)", display: "flex", margin: "0 auto", padding: "0 1rem" }}/>
+      <Separator
+        size="4"
+        style={{
+          maxWidth: "var(--container-4)",
+          display: "flex",
+          margin: "0 auto",
+          padding: "0 1rem",
+        }}
+      />
     </div>
   );
 }

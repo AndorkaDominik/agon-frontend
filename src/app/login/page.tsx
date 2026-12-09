@@ -15,14 +15,14 @@ export default function LoginPage() {
   useRouteProtection();
   const router = useRouter();
   const { refreshUser } = useUser();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setLoading(true);
 
     try {
@@ -32,9 +32,9 @@ export default function LoginPage() {
       if (loginResponse.status !== 200) {
         const errorData = loginResponse.data;
         throw new Error(
-          'detail' in errorData && errorData.detail
+          "detail" in errorData && errorData.detail
             ? errorData.detail
-            : 'Login failed'
+            : "Login failed",
         );
       }
 
@@ -42,16 +42,15 @@ export default function LoginPage() {
 
       await refreshUser();
 
-      if (loginData.userType === 'Athlete') {
-        router.push('/athlete/dashboard');
-      } else if (loginData.userType === 'Trainer') {
-        router.push('/trainer/dashboard');
+      if (loginData.userType === "Athlete") {
+        router.push("/athlete/dashboard");
+      } else if (loginData.userType === "Trainer") {
+        router.push("/trainer/dashboard");
       } else {
-        throw new Error('Unknown user type');
+        throw new Error("Unknown user type");
       }
-
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong');
+      setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
       setLoading(false);
     }
@@ -61,13 +60,15 @@ export default function LoginPage() {
     <div className="authContainer">
       <div className="formWrapper">
         <AuthHeader
-          prefix='Welcome'
-          subtitle='Sign in to continue your fitness journey'
+          prefix="Welcome"
+          subtitle="Sign in to continue your fitness journey"
         />
 
         <Form.Root onSubmit={handleLogin} className={styles.form}>
           {error && (
-            <div className={styles.errorMessage} role="alert">{error}</div>
+            <div className={styles.errorMessage} role="alert">
+              {error}
+            </div>
           )}
 
           <FormInput
@@ -95,15 +96,17 @@ export default function LoginPage() {
             isLoading={loading}
             loadingText="Logging in..."
             style={{
-              cursor: loading ? 'not-allowed' : 'pointer'
+              cursor: loading ? "not-allowed" : "pointer",
             }}
           >
             Login
           </DefaultButton>
         </Form.Root>
         <p className={styles.footer}>
-          Don't have an account?{' '}
-          <a href="/register" className={styles.link}>Create One</a>
+          Don't have an account?{" "}
+          <a href="/register" className={styles.link}>
+            Create One
+          </a>
         </p>
       </div>
     </div>

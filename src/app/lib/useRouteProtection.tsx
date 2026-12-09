@@ -23,14 +23,18 @@ export function useRouteProtection(allowedUserTypes?: readonly UserType[]) {
 
     if (user && isPublicRoute) {
       const dashboardHref =
-        user.userType === "Trainer" ? "/trainer/dashboard" : "/athlete/dashboard";
+        user.userType === "Trainer"
+          ? "/trainer/dashboard"
+          : "/athlete/dashboard";
       router.replace(dashboardHref);
       return;
     }
 
     if (user && allowedUserTypes && !allowedUserTypes.includes(user.userType)) {
       const dashboardHref =
-        user.userType === "Trainer" ? "/trainer/dashboard" : "/athlete/dashboard";
+        user.userType === "Trainer"
+          ? "/trainer/dashboard"
+          : "/athlete/dashboard";
       router.replace(dashboardHref);
     }
   }, [user, isLoading, router, pathname, allowedUserTypes]);

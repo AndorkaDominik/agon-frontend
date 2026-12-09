@@ -31,10 +31,18 @@ export default function TrainerRequestForm({
     <div className={styles.requestContent}>
       <div className={`card ${styles.trainerDetails}`}>
         <Flex align="center" gap="3" mb="3">
-          <Avatar fallback={name.charAt(0).toUpperCase()} radius="full" size="4" />
+          <Avatar
+            fallback={name.charAt(0).toUpperCase()}
+            radius="full"
+            size="4"
+          />
           <Box>
-            <Heading size="7" className={styles.detailsName}>{name}</Heading>
-            <Text as="p" size="4">{trainer.specialization?.trim() || "General Coach"}</Text>
+            <Heading size="7" className={styles.detailsName}>
+              {name}
+            </Heading>
+            <Text as="p" size="4">
+              {trainer.specialization?.trim() || "General Coach"}
+            </Text>
           </Box>
         </Flex>
         <Text as="p" size="4" className={styles.introduction}>
@@ -55,17 +63,34 @@ export default function TrainerRequestForm({
         />
 
         <div className={styles.formActions}>
-          <DefaultButton type="button" variant="outline" fullWidth disabled={isSending} onClick={onBack}>
+          <DefaultButton
+            type="button"
+            variant="outline"
+            fullWidth
+            disabled={isSending}
+            onClick={onBack}
+          >
             Back
           </DefaultButton>
-          <DefaultButton type="submit" variant="solid" fullWidth disabled={isSending}>
+          <DefaultButton
+            type="submit"
+            variant="solid"
+            fullWidth
+            disabled={isSending}
+          >
             {isSending ? "Sending..." : "Send Request"}
           </DefaultButton>
         </div>
       </Form.Root>
 
       {error && (
-        <Text as="p" size="2" color="red" role="alert" className={styles.requestError}>
+        <Text
+          as="p"
+          size="2"
+          color="red"
+          role="alert"
+          className={styles.requestError}
+        >
           {error}
         </Text>
       )}

@@ -26,7 +26,6 @@ export default function ProfilePersonalInfoSection({
   onSubmit,
   onInputChange,
 }: ProfilePersonalInfoSectionProps) {
-  
   return (
     <section className="card" style={sectionStyle}>
       <DefaultHeading size="7" style={{ marginBottom: "0.9rem" }}>
@@ -78,7 +77,9 @@ export default function ProfilePersonalInfoSection({
               required={false}
               value={formData.birthDate}
               max={maxBirthDate}
-              onChange={(event) => onInputChange("birthDate", event.target.value)}
+              onChange={(event) =>
+                onInputChange("birthDate", event.target.value)
+              }
             />
           </div>
         ) : null}
@@ -89,20 +90,30 @@ export default function ProfilePersonalInfoSection({
               name="specialization"
               label="Specialization"
               value={formData.specialization || ""}
-              onChange={(event) => onInputChange("specialization", event.target.value)}
+              onChange={(event) =>
+                onInputChange("specialization", event.target.value)
+              }
             />
 
             <FormTextarea
               name="introduction"
               label="Introduction"
               value={formData.introduction || ""}
-              onChange={(event) => onInputChange("introduction", event.target.value)}
+              onChange={(event) =>
+                onInputChange("introduction", event.target.value)
+              }
               required={false}
             />
           </>
         ) : null}
 
-        <DefaultButton type="submit" variant="surface" icon={<Save />} fullWidth isLoading={savingProfile}>
+        <DefaultButton
+          type="submit"
+          variant="surface"
+          icon={<Save />}
+          fullWidth
+          isLoading={savingProfile}
+        >
           Save Changes
         </DefaultButton>
       </Form.Root>

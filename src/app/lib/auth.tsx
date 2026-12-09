@@ -23,7 +23,8 @@ function mapAuthResponse(dto: AuthResponseDto): AuthUser | null {
     userName: dto.userName,
     email: dto.email,
     userType,
-    themeColor: userType === "Athlete" ? dto.themeColor ?? "grass" : undefined,
+    themeColor:
+      userType === "Athlete" ? (dto.themeColor ?? "grass") : undefined,
   };
 }
 

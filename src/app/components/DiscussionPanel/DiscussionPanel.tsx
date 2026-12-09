@@ -25,7 +25,10 @@ type DiscussionPanelProps = {
   athleteId?: number | null;
 };
 
-export default function DiscussionPanel({ useAthleteLogic = true, athleteId }: DiscussionPanelProps) {
+export default function DiscussionPanel({
+  useAthleteLogic = true,
+  athleteId,
+}: DiscussionPanelProps) {
   const { user } = useUser();
   const [messages, setMessages] = useState<DiscussionMessageDto[]>([]);
   const [loadingMessages, setLoadingMessages] = useState<boolean>(false);
@@ -43,7 +46,9 @@ export default function DiscussionPanel({ useAthleteLogic = true, athleteId }: D
       try {
         const response = await getApiUserProfile();
         if (!mounted) return;
-        setNoTrainerConnected(response.status !== 200 || !response.data.trainerId);
+        setNoTrainerConnected(
+          response.status !== 200 || !response.data.trainerId,
+        );
       } catch (err) {
         console.error("Failed to check trainer status", err);
         if (mounted) setNoTrainerConnected(true);
@@ -66,21 +71,29 @@ export default function DiscussionPanel({ useAthleteLogic = true, athleteId }: D
       try {
         const discussionsResponse = await getApiDiscussion();
         if (discussionsResponse.status !== 200) {
-          throw new Error(`Failed to load discussions: ${discussionsResponse.status}`);
+          throw new Error(
+            `Failed to load discussions: ${discussionsResponse.status}`,
+          );
         }
         if (!mounted) return;
 
         const discussions = discussionsResponse.data;
-        const discussion = athleteId != null
-          ? discussions.find((item) => item.athleteId === athleteId)
-          : useAthleteLogic ? discussions[0] : undefined;
+        const discussion =
+          athleteId != null
+            ? discussions.find((item) => item.athleteId === athleteId)
+            : useAthleteLogic
+              ? discussions[0]
+              : undefined;
 
         const selectedDiscussionId = discussion?.id;
         if (selectedDiscussionId == null) return;
 
-        const messagesResponse = await getApiDiscussionDiscussionIdMessages(selectedDiscussionId);
+        const messagesResponse =
+          await getApiDiscussionDiscussionIdMessages(selectedDiscussionId);
         if (messagesResponse.status !== 200) {
-          throw new Error(`Failed to load discussion messages: ${messagesResponse.status}`);
+          throw new Error(
+            `Failed to load discussion messages: ${messagesResponse.status}`,
+          );
         }
         if (!mounted) return;
 
@@ -88,9 +101,12 @@ export default function DiscussionPanel({ useAthleteLogic = true, athleteId }: D
         setMessages(messagesResponse.data);
 
         try {
-          const response = await postApiDiscussionDiscussionIdRead(selectedDiscussionId);
+          const response =
+            await postApiDiscussionDiscussionIdRead(selectedDiscussionId);
           if (mounted && response.status === 204) {
-            setMessages((current) => current.map((message) => ({ ...message, isRead: true })));
+            setMessages((current) =>
+              current.map((message) => ({ ...message, isRead: true })),
+            );
           }
         } catch (err) {
           console.debug("Failed to mark discussion read", err);
@@ -114,17 +130,23 @@ export default function DiscussionPanel({ useAthleteLogic = true, athleteId }: D
     if (!discussionId) return;
     let mounted = true;
     const connection = new signalR.HubConnectionBuilder()
-      .withUrl(new URL("/hubs/discussion", process.env.NEXT_PUBLIC_API_URL).toString(), {
-        withCredentials: true,
-      })
+      .withUrl(
+        new URL("/hubs/discussion", process.env.NEXT_PUBLIC_API_URL).toString(),
+        {
+          withCredentials: true,
+        },
+      )
       .withAutomaticReconnect()
       .build();
 
     const start = async () => {
-      connection.on("DiscussionMessageReceived", (message: DiscussionMessageDto) => {
-        if (!mounted) return;
-        setMessages((current) => [message, ...current]);
-      });
+      connection.on(
+        "DiscussionMessageReceived",
+        (message: DiscussionMessageDto) => {
+          if (!mounted) return;
+          setMessages((current) => [message, ...current]);
+        },
+      );
 
       connection.on("DiscussionMarkedAsRead", (id: number) => {
         if (!mounted) return;
@@ -148,7 +170,9 @@ export default function DiscussionPanel({ useAthleteLogic = true, athleteId }: D
       mounted = false;
       connection.off("DiscussionMessageReceived");
       connection.off("DiscussionMarkedAsRead");
-      void connection.stop().catch((error) => console.error("Error stopping SignalR", error));
+      void connection
+        .stop()
+        .catch((error) => console.error("Error stopping SignalR", error));
     };
   }, [discussionId]);
 
@@ -160,7 +184,10 @@ export default function DiscussionPanel({ useAthleteLogic = true, athleteId }: D
     setIsSending(true);
     try {
       const payload: SendDiscussionMessageRequestDto = { content };
-      const response = await postApiDiscussionDiscussionIdMessages(discussionId, payload);
+      const response = await postApiDiscussionDiscussionIdMessages(
+        discussionId,
+        payload,
+      );
       if (response.status !== 200) {
         throw new Error(`Failed to send message: ${response.status}`);
       }
@@ -188,7 +215,15 @@ export default function DiscussionPanel({ useAthleteLogic = true, athleteId }: D
     >
       <DefaultHeading size="7">Discussion</DefaultHeading>
 
-      <form onSubmit={handleSubmit} style={{ display: "flex", gap: "0.75rem", alignItems: "center", marginTop: "1rem" }}>
+      <form
+        onSubmit={handleSubmit}
+        style={{
+          display: "flex",
+          gap: "0.75rem",
+          alignItems: "center",
+          marginTop: "1rem",
+        }}
+      >
         <Avatar src="" fallback={userInitial} radius="full" />
 
         <input
@@ -201,33 +236,45 @@ export default function DiscussionPanel({ useAthleteLogic = true, athleteId }: D
         />
 
         <div style={{ width: 120 }}>
-          <DefaultButton type="submit" fullWidth size="3" disabled={isSending || loadingMessages || !discussionId}>
+          <DefaultButton
+            type="submit"
+            fullWidth
+            size="3"
+            disabled={isSending || loadingMessages || !discussionId}
+          >
             {isSending ? "SENDING..." : "SEND"}
           </DefaultButton>
         </div>
       </form>
 
-      <div style={{ height: "1px", background: "var(--border)", margin: "1rem 0" }} />
+      <div
+        style={{ height: "1px", background: "var(--border)", margin: "1rem 0" }}
+      />
 
       {loadingMessages ? (
         <div style={{ padding: "1rem 0" }}>
-          <Text>Loading messages…</Text>
+          <Text>Loading messages...</Text>
         </div>
       ) : (
-        <div style={{ overflowY: "auto", flex: 1, paddingRight: "0.25rem" }} aria-busy={loadingMessages}>
+        <div
+          style={{ overflowY: "auto", flex: 1, paddingRight: "0.25rem" }}
+          aria-busy={loadingMessages}
+        >
           {messages.map((message, index) => (
             <DiscussionMessage
               key={message.id ?? index}
               author={message.senderName ?? message.senderId ?? "Unknown"}
               text={message.content ?? ""}
-              timeAgo={message.sentAt ? formatHungarianDate(message.sentAt) : ""}
+              timeAgo={
+                message.sentAt ? formatHungarianDate(message.sentAt) : ""
+              }
               fallback={message.senderName?.charAt(0).toUpperCase() || "U"}
             />
           ))}
         </div>
       )}
 
-      {(noTrainerConnected && useAthleteLogic) && (
+      {noTrainerConnected && useAthleteLogic && (
         <div
           style={{
             position: "absolute",
@@ -240,7 +287,15 @@ export default function DiscussionPanel({ useAthleteLogic = true, athleteId }: D
             backdropFilter: "blur(5px)",
           }}
         >
-          <div style={{ width: 380, background: "var(--surface)", color: "var(--text)", padding: "2rem", textAlign: "center" }}>
+          <div
+            style={{
+              width: 380,
+              background: "var(--surface)",
+              color: "var(--text)",
+              padding: "2rem",
+              textAlign: "center",
+            }}
+          >
             <DefaultHeading size="7">MY TRAINER</DefaultHeading>
             <Text>Connect with a trainer for workout plans and advices</Text>
             <div style={{ marginTop: 18 }}>

@@ -49,7 +49,9 @@ export default function Profile() {
     } catch (err) {
       setData(null);
       setFormData(null);
-      setError(err instanceof Error ? err.message : "Unable to load your profile.");
+      setError(
+        err instanceof Error ? err.message : "Unable to load your profile.",
+      );
     } finally {
       setTimeout(() => {
         setLoading(false);
@@ -61,7 +63,10 @@ export default function Profile() {
     void fetchProfile();
   }, []);
 
-  const handleInputChange = (field: keyof EditableProfileData, value: string) => {
+  const handleInputChange = (
+    field: keyof EditableProfileData,
+    value: string,
+  ) => {
     setFormData((current) => {
       if (!current) {
         return current;
@@ -102,20 +107,21 @@ export default function Profile() {
 
       const response = await putApiUserProfile(payload);
 
-
       if (response.status !== 200) {
         const errorData = response.data;
         throw new Error(
           errorData && "detail" in errorData && errorData.detail
             ? errorData.detail
-            : "Unable to save your profile."
+            : "Unable to save your profile.",
         );
       }
       setData(response.data);
       refreshUser();
       setError("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to save your profile.");
+      setError(
+        err instanceof Error ? err.message : "Unable to save your profile.",
+      );
     } finally {
       setTimeout(() => {
         setSavingProfile(false);
@@ -127,10 +133,14 @@ export default function Profile() {
     <div className="layout-page">
       <Navbar />
       {loading && !data ? (
-        <p className="status-message" role="status">Loading your profile...</p>
+        <p className="status-message" role="status">
+          Loading your profile...
+        </p>
       ) : error ? (
-        <p className="error-message" role="alert">{error}</p>
-      ) : (data && formData && user?.userType === "Athlete") ? (
+        <p className="error-message" role="alert">
+          {error}
+        </p>
+      ) : data && formData && user?.userType === "Athlete" ? (
         <main className="layout-content">
           <DefaultHeading style={{ marginBottom: "1.25rem" }}>
             Profile
@@ -146,10 +156,16 @@ export default function Profile() {
             onInputChange={handleInputChange}
           />
 
-          <ProfileTrainerConnectionCard data={data} loading={loading} onDisconnected={() => void fetchProfile()} />
-          <ProfileThemeSection initialColor={user.themeColor ?? data.themeColor ?? "grass"} />
+          <ProfileTrainerConnectionCard
+            data={data}
+            loading={loading}
+            onDisconnected={() => void fetchProfile()}
+          />
+          <ProfileThemeSection
+            initialColor={user.themeColor ?? data.themeColor ?? "grass"}
+          />
         </main>
-      ) : (data && formData && user?.userType === "Trainer") ? (
+      ) : data && formData && user?.userType === "Trainer" ? (
         <main className="layout-content">
           <DefaultHeading style={{ marginBottom: "1.25rem" }}>
             Profile
@@ -165,7 +181,9 @@ export default function Profile() {
           />
         </main>
       ) : (
-        <p className="status-message" role="status">No profile data available.</p>
+        <p className="status-message" role="status">
+          No profile data available.
+        </p>
       )}
     </div>
   );

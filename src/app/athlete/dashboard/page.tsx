@@ -64,7 +64,7 @@ export default function AthleteDashboard() {
         {progressLoading ? (
           <Flex className="card" align="center" gap="3" mt="5" role="status">
             <Spinner />
-            <Text>Loading your progress…</Text>
+            <Text>Loading your progress...</Text>
           </Flex>
         ) : progressError ? (
           <Flex className="card" align="center" justify="between" gap="3" mt="5">

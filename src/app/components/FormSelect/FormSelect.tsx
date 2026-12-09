@@ -32,7 +32,9 @@ export default function FormSelect({
         <div className={styles.fieldHeaderRow}>
           <Form.Label className={styles.blockLabel}>
             {label}
-            {required ? <span className={styles.requiredIndicator}>*</span> : null}
+            {required ? (
+              <span className={styles.requiredIndicator}>*</span>
+            ) : null}
           </Form.Label>
         </div>
       ) : null}
@@ -45,7 +47,11 @@ export default function FormSelect({
           value={value}
           onChange={(event) => onChange(event.target.value)}
         >
-          {required ? <option value="" disabled>Select an option</option> : null}
+          {required ? (
+            <option value="" disabled>
+              Select an option
+            </option>
+          ) : null}
           {options.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}

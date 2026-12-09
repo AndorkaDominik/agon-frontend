@@ -21,7 +21,13 @@ export default function NoPlans({ description }: NoPlansProps) {
       <Heading size="8" style={{ marginBottom: "0.5rem", lineHeight: 1.05 }}>
         No workout plans
       </Heading>
-      <p style={{ margin: "0 auto 1rem", maxWidth: "48ch", color: "var(--gray-11)" }}>
+      <p
+        style={{
+          margin: "0 auto 1rem",
+          maxWidth: "48ch",
+          color: "var(--gray-11)",
+        }}
+      >
         {description}
       </p>
     </Box>

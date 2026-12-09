@@ -6,8 +6,8 @@ type AnimalAvatarWithBadgeProps = {
   className?: string;
   badgeClassName?: string;
   badgeText: string;
-  radius?: 'none' | 'small' | 'medium' | 'large' | 'full';
-}
+  radius?: "none" | "small" | "medium" | "large" | "full";
+};
 
 export default function AnimalAvatarWithBadge({
   src,
@@ -15,10 +15,10 @@ export default function AnimalAvatarWithBadge({
   className,
   badgeClassName,
   badgeText,
-  radius = 'full',
+  radius = "full",
 }: AnimalAvatarWithBadgeProps) {
   return (
-    <div style={{ position: 'relative', display: 'inline-block' }}>
+    <div style={{ position: "relative", display: "inline-block" }}>
       <Avatar
         src={src}
         fallback={fallback}
@@ -30,10 +30,11 @@ export default function AnimalAvatarWithBadge({
         radius="full"
         size="3"
         style={{
-          position: 'absolute',
-          bottom: '-1rem',
-          left: '50%', 
-          transform: 'translateX(-50%)', whiteSpace: 'nowrap'
+          position: "absolute",
+          bottom: "-1rem",
+          left: "50%",
+          transform: "translateX(-50%)",
+          whiteSpace: "nowrap",
         }}
       >
         {badgeText}

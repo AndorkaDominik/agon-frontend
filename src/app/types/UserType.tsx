@@ -1,1 +1,1 @@
-export type UserType = 'Athlete' | 'Trainer';
+export type UserType = "Athlete" | "Trainer";

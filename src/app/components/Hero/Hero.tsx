@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  Box,
-  Container,
-  Flex,
-  Grid,
-  Separator,
-  Text,
-} from "@radix-ui/themes";
+import { Box, Container, Flex, Grid, Separator, Text } from "@radix-ui/themes";
 import styles from "./Hero.module.css";
 import DefaultButton from "@/app/components/DefaultButton/DefaultButton";
 import DefaultHeading from "@/app/components/DefaultHeading/DefaultHeading";
@@ -19,18 +12,23 @@ export default function Hero() {
 
   return (
     <Box className={styles.heroRoot}>
-      <Container 
-        size="4" 
-        py="9" 
-        style={{ minHeight: "calc(100vh - 4rem)", display: "flex", flexDirection: "column", justifyContent: "center" }} 
+      <Container
+        size="4"
+        py="9"
+        style={{
+          minHeight: "calc(100vh - 4rem)",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+        }}
         align="center"
       >
         <Grid
-            columns="2" 
-            width="auto"
-            justify="between"
-            align="center"
-            height="100%"
+          columns="2"
+          width="auto"
+          justify="between"
+          align="center"
+          height="100%"
         >
           <Flex
             direction="column"
@@ -41,16 +39,18 @@ export default function Hero() {
             <DefaultHeading
               size="9"
               className={styles.heroTitle}
-              style={{letterSpacing: ".1rem"}}
+              style={{ letterSpacing: ".1rem" }}
             >
               TRACK YOUR
               <br />
-              <span style={{color: "var(--accent-9)"}}>
-                BEAST MODE
-              </span>
+              <span style={{ color: "var(--accent-9)" }}>BEAST MODE</span>
             </DefaultHeading>
 
-            <Text size="5" className={styles.heroDescription} style={{maxWidth: "42ch"}}>
+            <Text
+              size="5"
+              className={styles.heroDescription}
+              style={{ maxWidth: "42ch" }}
+            >
               Log workouts, track progress, and discover how much raw power
               you're putting out. Every rep counts. Every lift matters.
             </Text>
@@ -89,7 +89,13 @@ export default function Hero() {
                   TODAY'S SESSION
                 </Text>
 
-                <DefaultHeading as="h2" size="8" weight="bold" mt="2" style={{color: "var(--accent-9)"}}>
+                <DefaultHeading
+                  as="h2"
+                  size="8"
+                  weight="bold"
+                  mt="2"
+                  style={{ color: "var(--accent-9)" }}
+                >
                   PUSH DAY
                 </DefaultHeading>
               </Box>
@@ -117,7 +123,7 @@ export default function Hero() {
                 ))}
               </Flex>
 
-              <Separator size="4" style={{height: "4px"}} />
+              <Separator size="4" style={{ height: "4px" }} />
 
               <Flex
                 direction={{ initial: "column", sm: "row" }}
@@ -146,7 +152,7 @@ export default function Hero() {
             </Flex>
           </Box>
         </Grid>
-      </Container>      
+      </Container>
     </Box>
   );
 }
